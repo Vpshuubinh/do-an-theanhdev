@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Share System</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a href="/" class="brand">
+          <img src="/logo.png" alt="Logo FileShare" class="brand-logo" />
+          <span>
+            <strong>FileShare</strong>
+            <small>Chia sẻ tệp nhanh, gọn và dễ dùng</small>
+          </span>
+        </a>
+
+        <nav class="header-actions">
+          <a href="/files" class="ghost-link">Danh sách file</a>
+          <span class="status-chip">Online</span>
+        </nav>
+      </header>
+
+      <main class="hero-layout">
+        <section class="hero-copy">
+          <div class="eyebrow">Nền tảng chia sẻ tệp</div>
+          <h1>Gửi file bằng link ngắn, tải xuống nhanh và gọn.</h1>
+          <p class="hero-text">
+            Một giao diện upload để dùng hằng ngày: kéo thả file, xem thông tin
+            trước khi gửi và copy link ngay sau khi upload thành công.
+          </p>
+
+          <div class="feature-grid">
+            <article class="feature-item">
+              <span class="feature-kicker">01</span>
+              <h2>Vùng thả file thông minh</h2>
+              <p>Kéo file vào khung upload hoặc chọn thủ công khi cần.</p>
+            </article>
+
+            <article class="feature-item">
+              <span class="feature-kicker">02</span>
+              <h2>Link chia sẻ ngay lập tức</h2>
+              <p>Sau khi tải lên xong, hệ thống trả về link để copy ngay.</p>
+            </article>
+
+            <article class="feature-item">
+              <span class="feature-kicker">03</span>
+              <h2>Phù hợp quy trình thật</h2>
+              <p>Rộng rãi, dễ quét mắt và không có cảm giác form demo.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="upload-panel">
+          <div class="panel-top">
+            <div>
+              <div class="panel-label">Khu vực tải lên</div>
+              <h2>Tải file lên server</h2>
+            </div>
+            <div class="stack-pill">Node.js + Express + SQLite</div>
+          </div>
+
+          <form id="uploadForm" class="upload-form">
+            <input id="fileInput" name="file" type="file" required hidden />
+
+            <div id="dropZone" class="drop-zone" tabindex="0">
+              <div class="drop-zone-icon">+</div>
+              <div class="drop-zone-text">
+                <strong>Kéo file vào đây</strong>
+                <span>hoặc chọn file từ máy tính để bắt đầu upload</span>
+              </div>
+              <button id="browseButton" class="ghost-button" type="button">
+                Chọn file
+              </button>
+            </div>
+
+            <div id="filePreview" class="file-preview empty">
+              <div class="file-badge" id="fileBadge">--</div>
+              <div class="file-meta">
+                <strong id="fileName">Chưa có file nào được chọn</strong>
+                <span id="fileInfo">Thông tin file sẽ hiển thị tại đây</span>
+              </div>
+              <button id="clearButton" class="text-button hidden" type="button">
+                Bỏ chọn
+              </button>
+            </div>
+
+            <div id="progressCard" class="progress-card hidden">
+              <div class="progress-head">
+                <span id="progressLabel">Đang tải lên...</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+              </div>
+            </div>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+
+            <div class="form-actions">
+              <button id="uploadButton" type="submit" class="primary-btn">
+                Tải file lên
+              </button>
+              <a href="/files" class="secondary-link">Xem danh sách</a>
+            </div>
+          </form>
+
+          <div id="resultBox" class="result-box hidden">
+            <div class="result-head">
+              <div>
+                <div class="panel-label">Link chia sẻ</div>
+                <h3>Link đã sẵn sàng để gửi</h3>
+              </div>
+              <div class="success-dot"></div>
+            </div>
+
+            <div class="link-row">
+              <input id="fileLink" type="text" readonly />
+              <button id="copyButton" class="secondary-btn" type="button">
+                Sao chép link
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <span class="footer-copy">
+            © 2026 TheAnh.dev — Fast & Simple File Sharing
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
